@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Supplier | LOGISTEAM20</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2 class="logo">LOGISTEAM20</h2>
+        <p class="sub-logo">Manajemen gudang</p>
+        <ul class="menu">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="data-barang.html">Data Barang</a></li>
+          <li><a href="barang-masuk.html">Barang Masuk</a></li>
+          <li><a href="barang-keluar.html">Barang Keluar</a></li>
+          <li><a href="data-supplier.html" class="aktif">Data Supplier</a></li>
+          <li><a href="distribusi.html">Distribusi Barang</a></li>
+        </ul>
+        <div class="info-akses">
+          <strong>Gudang utama</strong>
+          <small>Peran: Administrator</small>
+          <a href="../index.html">Keluar akun</a>
+        </div>
+      </aside>
+
+      <div class="area-kerja">
+        <header class="header-sistem">
+          <h3>Sistem Manajemen Gudang &amp; Distribusi Barang</h3>
+          <div class="header-kanan">
+            <span>Notifikasi (x)</span>
+            <span>Admin Gudang ▾</span>
+          </div>
+        </header>
+
+        <main class="konten">
+          <div class="judul-aksi">
+            <div class="judul-halaman">
+              <h1>Data Supplier</h1>
+              <p>Kelola kontak dan informasi pemasok barang.</p>
+            </div>
+            <button class="btn" id="btn-tambah">+ Tambah supplier</button>
+          </div>
+
+          <div
+            class="bar-filter"
+            style="justify-content: space-between; align-items: center"
+          >
+            <input
+              class="input"
+              id="cari"
+              type="text"
+              placeholder="Cari nama supplier atau perusahaan..."
+              style="max-width: 460px"
+            />
+            <span
+              id="jumlah-supplier"
+              style="font-size: 14px; color: #6b7280"
+            ></span>
+          </div>
+
+          <table class="tabel">
+            <thead>
+              <tr>
+                <th>Nama supplier</th>
+                <th>Perusahaan</th>
+                <th>Nomor telepon</th>
+                <th>Alamat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-supplier"></tbody>
+          </table>
+
+          <div class="paginasi">
+            <span id="info-jumlah"></span>
+          </div>
+
+          <div class="kartu info-box">
+            <strong>Informasi pemasok</strong>
+            <p>
+              Data supplier digunakan sebagai referensi pada transaksi barang
+              masuk.
+            </p>
+          </div>
+        </main>
+
+        <footer class="footer-halaman">
+          <span>LOGISTEAM20 / Data Supplier</span>
+          <span>Wireframe • Desktop</span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ===== MODAL TAMBAH / EDIT ===== -->
+    <div class="modal" id="modal">
+      <form class="modal-isi kartu" id="form-supplier">
+        <h2 id="judul-modal">Tambah supplier</h2>
+
+        <div class="form-group">
+          <label for="f-nama">Nama supplier</label>
+          <input class="input" id="f-nama" required />
+        </div>
+        <div class="form-group">
+          <label for="f-perusahaan">Perusahaan</label>
+          <input class="input" id="f-perusahaan" required />
+        </div>
+        <div class="form-group">
+          <label for="f-telp">Nomor telepon</label>
+          <input
+            class="input"
+            id="f-telp"
+            placeholder="021-555-0108"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="f-alamat">Alamat</label>
+          <input class="input" id="f-alamat" required />
+        </div>
+
+        <div class="modal-tombol">
+          <button type="button" class="btn btn-outline" id="btn-batal">
+            Batal
+          </button>
+          <button type="submit" class="btn">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/data-supplier.js"></script>
+  </body>
+</html>

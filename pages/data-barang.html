@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Barang | LOGISTEAM20</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2 class="logo">LOGISTEAM20</h2>
+        <p class="sub-logo">Manajemen gudang</p>
+        <ul class="menu">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="data-barang.html" class="aktif">Data Barang</a></li>
+          <li><a href="barang-masuk.html">Barang Masuk</a></li>
+          <li><a href="barang-keluar.html">Barang Keluar</a></li>
+          <li><a href="data-supplier.html">Data Supplier</a></li>
+          <li><a href="distribusi.html">Distribusi Barang</a></li>
+        </ul>
+        <div class="info-akses">
+          <strong>Gudang utama</strong>
+          <small>Peran: Administrator</small>
+          <a href="../index.html">Keluar akun</a>
+        </div>
+      </aside>
+
+      <div class="area-kerja">
+        <header class="header-sistem">
+          <h3>Sistem Manajemen Gudang &amp; Distribusi Barang</h3>
+          <div class="header-kanan">
+            <span>Notifikasi (x)</span>
+            <span>Admin Gudang ▾</span>
+          </div>
+        </header>
+
+        <main class="konten">
+          <div class="judul-aksi">
+            <div class="judul-halaman">
+              <h1>Data Barang</h1>
+              <p>Kelola identitas barang, kategori, dan persediaan gudang.</p>
+            </div>
+            <button class="btn" id="btn-tambah">+ Tambah barang</button>
+          </div>
+
+          <div class="bar-filter">
+            <input
+              class="input"
+              id="cari"
+              type="text"
+              placeholder="Cari kode atau nama barang..."
+              style="max-width: 430px"
+            />
+            <select class="input" id="filter-kategori" style="max-width: 220px">
+              <option value="">Semua kategori</option>
+              <option>Kemasan</option>
+              <option>Pelindung</option>
+              <option>Perekat</option>
+              <option>Label</option>
+            </select>
+          </div>
+
+          <section class="grid-ringkasan">
+            <div class="kartu ringkasan">
+              <strong id="sum-jenis">0</strong><span>Total jenis barang</span>
+            </div>
+            <div class="kartu ringkasan">
+              <strong id="sum-stok">0</strong><span>Total unit stok</span>
+            </div>
+            <div class="kartu ringkasan">
+              <strong id="sum-rendah">0</strong><span>Stok hampir habis</span>
+            </div>
+          </section>
+
+          <table class="tabel">
+            <thead>
+              <tr>
+                <th>Kode barang</th>
+                <th>Nama barang</th>
+                <th>Kategori</th>
+                <th>Stok</th>
+                <th>Satuan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-barang"></tbody>
+          </table>
+
+          <div class="paginasi">
+            <span id="info-jumlah"></span>
+          </div>
+        </main>
+
+        <footer class="footer-halaman">
+          <span>LOGISTEAM20 / Data Barang</span>
+          <span>Wireframe • Desktop</span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ===== MODAL TAMBAH / EDIT ===== -->
+    <div class="modal" id="modal">
+      <form class="modal-isi kartu" id="form-barang">
+        <h2 id="judul-modal">Tambah barang</h2>
+
+        <div class="form-group">
+          <label for="f-kode">Kode barang</label>
+          <input class="input" id="f-kode" placeholder="BRG-008" required />
+        </div>
+        <div class="form-group">
+          <label for="f-nama">Nama barang</label>
+          <input class="input" id="f-nama" required />
+        </div>
+        <div class="form-group">
+          <label for="f-kategori">Kategori</label>
+          <select class="input" id="f-kategori" required>
+            <option>Kemasan</option>
+            <option>Pelindung</option>
+            <option>Perekat</option>
+            <option>Label</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-stok">Stok</label>
+          <input class="input" id="f-stok" type="number" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="f-satuan">Satuan</label>
+          <input
+            class="input"
+            id="f-satuan"
+            placeholder="pcs / rol / pak"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="f-min">Stok minimum</label>
+          <input class="input" id="f-min" type="number" min="0" required />
+        </div>
+
+        <div class="modal-tombol">
+          <button type="button" class="btn btn-outline" id="btn-batal">
+            Batal
+          </button>
+          <button type="submit" class="btn">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/data-barang.js"></script>
+  </body>
+</html>

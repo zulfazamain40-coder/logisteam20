@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barang Masuk | LOGISTEAM20</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2 class="logo">LOGISTEAM20</h2>
+        <p class="sub-logo">Manajemen gudang</p>
+        <ul class="menu">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="data-barang.html">Data Barang</a></li>
+          <li><a href="barang-masuk.html" class="aktif">Barang Masuk</a></li>
+          <li><a href="barang-keluar.html">Barang Keluar</a></li>
+          <li><a href="data-supplier.html">Data Supplier</a></li>
+          <li><a href="distribusi.html">Distribusi Barang</a></li>
+        </ul>
+        <div class="info-akses">
+          <strong>Gudang utama</strong>
+          <small>Peran: Administrator</small>
+          <a href="../index.html">Keluar akun</a>
+        </div>
+      </aside>
+
+      <div class="area-kerja">
+        <header class="header-sistem">
+          <h3>Sistem Manajemen Gudang &amp; Distribusi Barang</h3>
+          <div class="header-kanan">
+            <span>Notifikasi (x)</span>
+            <span>Admin Gudang ▾</span>
+          </div>
+        </header>
+
+        <main class="konten">
+          <div class="judul-halaman">
+            <h1>Barang Masuk</h1>
+            <p>Catat penerimaan barang dan pantau riwayat stok masuk.</p>
+          </div>
+
+          <div class="notif" id="notif"></div>
+
+          <!-- ===== FORM INPUT ===== -->
+          <form class="kartu" id="form-masuk" style="margin-bottom: 24px">
+            <h3 style="margin-bottom: 18px">Input barang masuk</h3>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="f-no">Nomor transaksi</label>
+                <input class="input" id="f-no" readonly />
+              </div>
+              <div class="form-group">
+                <label for="f-tanggal">Tanggal masuk</label>
+                <input class="input" id="f-tanggal" readonly />
+              </div>
+              <div class="form-group">
+                <label for="f-barang">Nama barang</label>
+                <select class="input" id="f-barang"></select>
+              </div>
+              <div class="form-group">
+                <label for="f-jumlah">Jumlah barang</label>
+                <input
+                  class="input"
+                  id="f-jumlah"
+                  type="number"
+                  min="1"
+                  placeholder="Masukkan jumlah"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="f-supplier">Supplier</label>
+                <select class="input" id="f-supplier"></select>
+              </div>
+              <div class="form-group">
+                <label for="f-ket">Keterangan</label>
+                <input
+                  class="input"
+                  id="f-ket"
+                  placeholder="Tambahkan catatan (opsional)"
+                />
+              </div>
+            </div>
+
+            <div class="aksi-form">
+              <span>Pastikan jumlah sesuai dengan barang yang diterima.</span>
+              <div>
+                <button type="button" class="btn btn-outline" id="btn-reset">
+                  Reset
+                </button>
+                <button type="submit" class="btn">Simpan</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- ===== RIWAYAT ===== -->
+          <div class="kartu-judul">
+            <h3>Riwayat barang masuk</h3>
+            <input
+              class="input"
+              id="cari"
+              type="text"
+              placeholder="Cari transaksi..."
+              style="max-width: 260px"
+            />
+          </div>
+
+          <table class="tabel">
+            <thead>
+              <tr>
+                <th>No. transaksi</th>
+                <th>Tanggal</th>
+                <th>Nama barang</th>
+                <th>Jumlah</th>
+                <th>Supplier</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-masuk"></tbody>
+          </table>
+
+          <div class="paginasi">
+            <span id="info-jumlah"></span>
+          </div>
+        </main>
+
+        <footer class="footer-halaman">
+          <span>LOGISTEAM20 / Barang Masuk</span>
+          <span>Wireframe • Desktop</span>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/barang-masuk.js"></script>
+  </body>
+</html>

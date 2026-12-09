@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | LOGISTEAM20</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- ===== SIDEBAR (salin ke semua halaman dashboard) ===== -->
+      <aside class="sidebar">
+        <h2 class="logo">LOGISTEAM20</h2>
+        <p class="sub-logo">Manajemen gudang</p>
+
+        <ul class="menu">
+          <li><a href="dashboard.html" class="aktif">Dashboard</a></li>
+          <li><a href="data-barang.html">Data Barang</a></li>
+          <li><a href="barang-masuk.html">Barang Masuk</a></li>
+          <li><a href="barang-keluar.html">Barang Keluar</a></li>
+          <li><a href="data-supplier.html">Data Supplier</a></li>
+          <li><a href="distribusi.html">Distribusi Barang</a></li>
+        </ul>
+
+        <div class="info-akses">
+          <strong>Gudang utama</strong>
+          <small>Peran: Administrator</small>
+          <a href="../index.html" id="btn-logout">Keluar akun</a>
+        </div>
+      </aside>
+
+      <!-- ===== AREA KERJA ===== -->
+      <div class="area-kerja">
+        <header class="header-sistem">
+          <h3>Sistem Manajemen Gudang &amp; Distribusi Barang</h3>
+          <div class="header-kanan">
+            <span>Notifikasi (x)</span>
+            <span>Admin Gudang ▾</span>
+          </div>
+        </header>
+
+        <main class="konten">
+          <div class="judul-halaman">
+            <h1>Dashboard</h1>
+            <p id="tanggal-hari-ini"></p>
+          </div>
+
+          <!-- Statistik -->
+          <section class="grid-statistik">
+            <div class="kartu statistik">
+              <div class="label">Total barang</div>
+              <div class="angka" id="stat-barang">0</div>
+              <div class="ket">Jenis barang terdaftar</div>
+            </div>
+            <div class="kartu statistik">
+              <div class="label">Total stok</div>
+              <div class="angka" id="stat-stok">0</div>
+              <div class="ket">Unit tersedia</div>
+            </div>
+            <div class="kartu statistik">
+              <div class="label">Barang masuk</div>
+              <div class="angka" id="stat-masuk">0</div>
+              <div class="ket">Unit • 7 hari terakhir</div>
+            </div>
+            <div class="kartu statistik">
+              <div class="label">Barang keluar</div>
+              <div class="angka" id="stat-keluar">0</div>
+              <div class="ket">Unit • 7 hari terakhir</div>
+            </div>
+          </section>
+
+          <!-- Grafik + stok hampir habis -->
+          <section class="grid-grafik">
+            <div class="kartu">
+              <div class="kartu-judul">
+                <h3>Aktivitas barang</h3>
+                <span>7 hari terakhir</span>
+              </div>
+              <div class="legenda">
+                <span><i class="warna-masuk"></i>Masuk</span>
+                <span><i class="warna-keluar"></i>Keluar</span>
+              </div>
+              <div class="grafik" id="grafik"></div>
+            </div>
+
+            <div class="kartu">
+              <div class="kartu-judul"><h3>Stok hampir habis</h3></div>
+              <p id="sub-stok" style="font-size: 13px; color: #6b7280"></p>
+              <ul class="daftar-stok" id="daftar-stok"></ul>
+            </div>
+          </section>
+
+          <!-- Aktivitas terbaru -->
+          <section>
+            <div class="kartu-judul">
+              <h3>Aktivitas terbaru</h3>
+              <span>5 transaksi terakhir</span>
+            </div>
+            <table class="tabel">
+              <thead>
+                <tr>
+                  <th>Transaksi</th>
+                  <th>Barang</th>
+                  <th>Aktivitas</th>
+                  <th>Jumlah</th>
+                  <th>Tanggal</th>
+                  <th>Petugas</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-aktivitas"></tbody>
+            </table>
+          </section>
+        </main>
+
+        <footer class="footer-halaman">
+          <span>LOGISTEAM20 / Dashboard</span>
+          <span>Wireframe • Desktop</span>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

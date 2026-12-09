@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Distribusi Barang | LOGISTEAM20</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2 class="logo">LOGISTEAM20</h2>
+        <p class="sub-logo">Manajemen gudang</p>
+        <ul class="menu">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="data-barang.html">Data Barang</a></li>
+          <li><a href="barang-masuk.html">Barang Masuk</a></li>
+          <li><a href="barang-keluar.html">Barang Keluar</a></li>
+          <li><a href="data-supplier.html">Data Supplier</a></li>
+          <li><a href="distribusi.html" class="aktif">Distribusi Barang</a></li>
+        </ul>
+        <div class="info-akses">
+          <strong>Gudang utama</strong>
+          <small>Peran: Administrator</small>
+          <a href="../index.html">Keluar akun</a>
+        </div>
+      </aside>
+
+      <div class="area-kerja">
+        <header class="header-sistem">
+          <h3>Sistem Manajemen Gudang &amp; Distribusi Barang</h3>
+          <div class="header-kanan">
+            <span>Notifikasi (x)</span>
+            <span>Admin Gudang ▾</span>
+          </div>
+        </header>
+
+        <main class="konten">
+          <div class="judul-aksi">
+            <div class="judul-halaman">
+              <h1>Distribusi Barang</h1>
+              <p>Pantau pengiriman barang dari gudang sampai ke tujuan.</p>
+            </div>
+            <button class="btn" id="btn-tambah">+ Buat pengiriman</button>
+          </div>
+
+          <section class="grid-ringkasan">
+            <div class="kartu status-kartu">
+              <div class="status-baris">
+                <span>Diproses</span><strong id="sum-diproses">0</strong>
+              </div>
+              <small>Persiapan barang di gudang</small>
+            </div>
+            <div class="kartu status-kartu">
+              <div class="status-baris">
+                <span>Dikirim</span><strong id="sum-dikirim">0</strong>
+              </div>
+              <small>Dalam perjalanan ke tujuan</small>
+            </div>
+            <div class="kartu status-kartu">
+              <div class="status-baris">
+                <span>Selesai</span><strong id="sum-selesai">0</strong>
+              </div>
+              <small>Barang diterima di tujuan</small>
+            </div>
+          </section>
+
+          <div class="bar-filter">
+            <input
+              class="input"
+              id="cari"
+              type="text"
+              placeholder="Cari pengiriman atau nama barang..."
+              style="max-width: 430px"
+            />
+            <select class="input" id="filter-status" style="max-width: 200px">
+              <option value="">Semua status</option>
+              <option>Diproses</option>
+              <option>Dikirim</option>
+              <option>Selesai</option>
+            </select>
+          </div>
+
+          <table class="tabel">
+            <thead>
+              <tr>
+                <th>No. pengiriman</th>
+                <th>Nama barang</th>
+                <th>Jumlah</th>
+                <th>Tujuan</th>
+                <th>Nama kurir</th>
+                <th>Tanggal kirim</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-distribusi"></tbody>
+          </table>
+
+          <div class="paginasi">
+            <span id="info-jumlah"></span>
+          </div>
+        </main>
+
+        <footer class="footer-halaman">
+          <span>LOGISTEAM20 / Distribusi Barang</span>
+          <span>Wireframe • Desktop</span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ===== MODAL PENGIRIMAN BARU ===== -->
+    <div class="modal" id="modal">
+      <form class="modal-isi kartu" id="form-distribusi">
+        <h2>Buat pengiriman</h2>
+
+        <div class="form-group">
+          <label for="f-no">No. pengiriman</label>
+          <input class="input" id="f-no" readonly />
+        </div>
+        <div class="form-group">
+          <label for="f-barang">Nama barang</label>
+          <select class="input" id="f-barang" required></select>
+        </div>
+        <div class="form-group">
+          <label for="f-jumlah">Jumlah</label>
+          <input class="input" id="f-jumlah" type="number" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="f-tujuan">Tujuan</label>
+          <input
+            class="input"
+            id="f-tujuan"
+            placeholder="Cabang Bandung"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="f-kurir">Nama kurir</label>
+          <input class="input" id="f-kurir" required />
+        </div>
+
+        <div class="modal-tombol">
+          <button type="button" class="btn btn-outline" id="btn-batal">
+            Batal
+          </button>
+          <button type="submit" class="btn">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/distribusi.js"></script>
+  </body>
+</html>
