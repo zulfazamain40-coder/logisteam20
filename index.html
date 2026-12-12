@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LOGISTEAM20 | Sistem Manajemen Gudang &amp; Distribusi Barang</title>
+    <!-- 1. Panggil Flowbite CSS di PALING ATAS -->
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/landing.css" />
   </head>
@@ -35,7 +37,13 @@
             Kelola stok, catat barang masuk dan keluar, serta pantau pengiriman
             ke setiap tujuan dalam satu sistem yang rapi dan mudah digunakan.
           </p>
-          <a href="login.html" class="btn">LOGIN</a>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="login.html" class="btn">LOGIN</a>
+            <!-- Tombol pemicu Modal Flowbite (memakai class .btn asli agar desain tetap sama) -->
+            <button type="button" class="btn" data-modal-target="modal-panduan" data-modal-toggle="modal-panduan">
+              PANDUAN SISTEM
+            </button>
+          </div>
         </div>
 
         <!-- Ganti dengan gambar asli: <img src="assets/images/hero.jpg" alt="Gudang"> -->
@@ -164,7 +172,50 @@
         Email: kontak@logisteam20.com • Telp: 088293702332
       </p>
     </footer>
+    <!-- ===== MODAL PANDUAN (Referensi: Flowbite UI) ===== -->
+    <div id="modal-panduan" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+      <div class="relative p-4 w-full max-w-2xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+          <!-- Header Modal -->
+          <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t">
+            <h3 class="text-xl font-semibold text-gray-900">
+              Panduan Penggunaan LOGISTEAM20
+            </h3>
+            <button type="button" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center" data-modal-hide="modal-panduan">
+              <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+              </svg>
+              <span class="sr-only">Tutup</span>
+            </button>
+          </div>
+          <!-- Isi Modal -->
+          <div class="p-4 md:p-5 space-y-4">
+            <p class="text-base leading-relaxed text-gray-600">
+              Selamat datang di sistem manajemen gudang dan distribusi <strong>LOGISTEAM20</strong>. Berikut alur penggunaan sistem:
+            </p>
+            <ul class="list-disc ps-5 space-y-2 text-sm text-gray-600">
+              <li><strong>Login Sistem:</strong> Masuk menggunakan akun petugas gudang melalui tombol Login.</li>
+              <li><strong>Data Master:</strong> Kelola daftar barang dan data supplier pada menu Dashboard.</li>
+              <li><strong>Transaksi:</strong> Catat setiap barang masuk dan barang keluar agar stok ter-update otomatis.</li>
+            </ul>
+          </div>
+          <!-- Footer Modal -->
+          <div class="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b">
+            <a href="login.html" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+              Lanjut Login
+            </a>
+            <button data-modal-hide="modal-panduan" type="button" class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ===== END MODAL FLOWBITE ===== -->
 
     <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
   </body>
 </html>
+
+   

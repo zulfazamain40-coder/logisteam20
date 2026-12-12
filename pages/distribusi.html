@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Distribusi Barang | LOGISTEAM20</title>
+    <!-- 1. Panggil Flowbite CSS di PALING ATAS -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/dashboard.css" />
   </head>
@@ -32,11 +34,56 @@
           <h3>Sistem Manajemen Gudang &amp; Distribusi Barang</h3>
           <div class="header-kanan">
             <span>Notifikasi (x)</span>
-            <span>Admin Gudang ▾</span>
+            <!-- Pemicu Dropdown Profil - Referensi: Flowbite UI -->
+            <span id="dropdownProfilButton" data-dropdown-toggle="dropdownProfil" style="cursor: pointer;">
+              Admin Gudang ▾
+            </span>
+            <!-- Menu Dropdown Flowbite -->
+            <div id="dropdownProfil" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 border border-gray-200">
+              <div class="px-4 py-3 text-xs text-gray-900">
+                <div class="font-semibold">Administrator</div>
+                <div class="text-gray-500 truncate">Gudang Utama</div>
+              </div>
+              <ul class="py-1 text-xs text-gray-700" aria-labelledby="dropdownProfilButton">
+                <li>
+                  <a href="dashboard.html" class="block px-4 py-2 hover:bg-gray-100">Ringkasan Dashboard</a>
+                </li>
+                <li>
+                  <a href="data-barang.html" class="block px-4 py-2 hover:bg-gray-100">Cek Stok Gudang</a>
+                </li>
+              </ul>
+              <div class="py-1">
+                <a href="../index.html" class="block px-4 py-2 text-xs text-red-600 hover:bg-gray-100">Keluar akun</a>
+              </div>
+            </div>
+            <!-- End Dropdown Flowbite -->
           </div>
         </header>
 
         <main class="konten">
+          <!-- Komponen Breadcrumb - Referensi: Flowbite UI -->
+          <nav class="flex mb-3" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-2 text-xs text-gray-500">
+              <li class="inline-flex items-center">
+                <a href="dashboard.html" class="inline-flex items-center font-medium text-gray-600 hover:text-blue-600">
+                  <svg class="w-3 h-3 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z"/>
+                  </svg>
+                  Dashboard
+                </a>
+              </li>
+              <li aria-current="page">
+                <div class="flex items-center">
+                  <svg class="w-3 h-3 text-gray-400 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+                  </svg>
+                  <span class="ms-1 font-medium text-gray-500">Distribusi Barang</span>
+                </div>
+              </li>
+            </ol>
+          </nav>
+          <!-- End Breadcrumb Flowbite -->
+
           <div class="judul-aksi">
             <div class="judul-halaman">
               <h1>Distribusi Barang</h1>
@@ -48,23 +95,53 @@
           <section class="grid-ringkasan">
             <div class="kartu status-kartu">
               <div class="status-baris">
-                <span>Diproses</span><strong id="sum-diproses">0</strong>
+                <span>
+                  Diproses
+                  <!-- Ikon Pemicu Tooltip Flowbite -->
+                  <span data-tooltip-target="tooltip-diproses" class="inline-flex items-center justify-center w-4 h-4 ms-1 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full cursor-pointer">?</span>
+                </span>
+                <strong id="sum-diproses">0</strong>
               </div>
               <small>Persiapan barang di gudang</small>
             </div>
+
             <div class="kartu status-kartu">
               <div class="status-baris">
-                <span>Dikirim</span><strong id="sum-dikirim">0</strong>
+                <span>
+                  Dikirim
+                  <span data-tooltip-target="tooltip-dikirim" class="inline-flex items-center justify-center w-4 h-4 ms-1 text-xs font-semibold text-amber-800 bg-amber-100 rounded-full cursor-pointer">?</span>
+                </span>
+                <strong id="sum-dikirim">0</strong>
               </div>
               <small>Dalam perjalanan ke tujuan</small>
             </div>
+
             <div class="kartu status-kartu">
               <div class="status-baris">
-                <span>Selesai</span><strong id="sum-selesai">0</strong>
+                <span>
+                  Selesai
+                  <span data-tooltip-target="tooltip-selesai" class="inline-flex items-center justify-center w-4 h-4 ms-1 text-xs font-semibold text-emerald-800 bg-emerald-100 rounded-full cursor-pointer">?</span>
+                </span>
+                <strong id="sum-selesai">0</strong>
               </div>
               <small>Barang diterima di tujuan</small>
             </div>
           </section>
+
+          <!-- Komponen Tooltip - Referensi: Flowbite UI -->
+          <div id="tooltip-diproses" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-xs font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip">
+            Barang sedang dikemas & menunggu kurir
+            <div class="tooltip-arrow" data-popper-arrow></div>
+          </div>
+          <div id="tooltip-dikirim" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-xs font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip">
+            Paket sedang dalam rute pengiriman kurir
+            <div class="tooltip-arrow" data-popper-arrow></div>
+          </div>
+          <div id="tooltip-selesai" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-xs font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip">
+            Konfirmasi barang sudah sampai di tujuan
+            <div class="tooltip-arrow" data-popper-arrow></div>
+          </div>
+          <!-- End Tooltip Flowbite -->
 
           <div class="bar-filter">
             <input
@@ -110,7 +187,7 @@
       </div>
     </div>
 
-    <!-- ===== MODAL PENGIRIMAN BARU ===== -->
+    <!-- ===== MODAL PENGIRIMAN BARU (Bawaan Asli) ===== -->
     <div class="modal" id="modal">
       <form class="modal-isi kartu" id="form-distribusi">
         <h2>Buat pengiriman</h2>
@@ -152,5 +229,7 @@
 
     <script src="../js/data.js"></script>
     <script src="../js/distribusi.js"></script>
+    <!-- Script Interaktif Flowbite -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
   </body>
 </html>
